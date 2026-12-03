@@ -8,15 +8,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // Petty, laptop-voiced, and a real comic turn instead of a flat
 // statement about a dead battery.
 //
-// v2 (revision): "I warned you ... and you kept scrolling" -> "You
-// ignored my warnings ... to open one more tab." Two real weaknesses
-// fixed: (1) "kept scrolling" is a phone habit, not a laptop one —
-// "one more tab" is the specific laptop sin that actually drains the
-// battery, so the accusation now fits the machine speaking; (2) "You
-// ignored" puts the blame on the owner up front, so the resignation
-// payoff lands harder than the passive "I warned you."
+// v3 (revision): same setup, sharper payoff — "I am resigning,
+// effective immediately" was a formal HR joke with no sting, so the
+// laptop now quits AND takes revenge: "I am taking your unsaved work
+// with me." Unsaved work is the most laptop-specific hostage there
+// is (phones autosave; laptops lose your document), so the threat
+// lands as a real consequence of ignoring the warnings, not just a
+// quip. "Quitting" is also blunter than "resigning" — less corporate,
+// more fed up.
 const line =
-  "You ignored my warnings at 20%, 10%, and 5% to open one more tab. I am not dying — I am resigning, effective immediately.";
+  "You ignored my warnings at 20%, 10%, and 5% to open one more tab. I am not dying — I am quitting, and I am taking your unsaved work with me.";
 
 // The bounty gate: /output/entry.txt must be UTF-8 text of 1 to 200
 // characters, not only white space. Count Unicode code points (not UTF-16

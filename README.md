@@ -13,12 +13,12 @@ Referral: https://make.fun/r/0ene8b3q
 
 ## The line
 
-> You ignored my warnings at 20%, 10%, and 5% to open one more tab. I am not dying — I am resigning, effective immediately.
+> You ignored my warnings at 20%, 10%, and 5% to open one more tab. I am not dying — I am quitting, and I am taking your unsaved work with me.
 
 ## How it works
 
 `main.ts` (Node 22, standard library only) writes the line to
-`/output/entry.txt` — one line, UTF-8, no trailing newline, 121
+`/output/entry.txt` — one line, UTF-8, no trailing newline, 140
 characters, well within the 200-character limit.
 
 ## Run it
