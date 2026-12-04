@@ -8,16 +8,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // Petty, laptop-voiced, and a real comic turn instead of a flat
 // statement about a dead battery.
 //
-// v3 (revision): same setup, sharper payoff — "I am resigning,
-// effective immediately" was a formal HR joke with no sting, so the
-// laptop now quits AND takes revenge: "I am taking your unsaved work
-// with me." Unsaved work is the most laptop-specific hostage there
-// is (phones autosave; laptops lose your document), so the threat
-// lands as a real consequence of ignoring the warnings, not just a
-// quip. "Quitting" is also blunter than "resigning" — less corporate,
-// more fed up.
+// v4 (revision): fresh angle — the battery's heroic endurance, not the
+// warnings. Every laptop owner knows the last 1% mysteriously lasts
+// twenty minutes; this laptop spent that miracle on the owner's behalf
+// and watched it get wasted on cat videos instead of saving. The
+// payoff is a retirement, not a death: "I am retiring, effective
+// immediately" — the laptop frames its shutdown as a dignified exit
+// after loyal service, which is funnier than dying, and "retiring"
+// lands differently from v3's "quitting" (no revenge, no hostage
+// unsaved work — just a fed-up employee handing in its notice).
 const line =
-  "You ignored my warnings at 20%, 10%, and 5% to open one more tab. I am not dying — I am quitting, and I am taking your unsaved work with me.";
+  "My last 1% lasted twenty minutes while you scrolled. You wasted it on cat videos, so I am not dying — I am retiring, effective immediately.";
 
 // The bounty gate: /output/entry.txt must be UTF-8 text of 1 to 200
 // characters, not only white space. Count Unicode code points (not UTF-16
