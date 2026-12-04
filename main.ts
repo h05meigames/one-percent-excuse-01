@@ -1,4 +1,45 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+function fail(message: string): never {
+  console.error(`verify_written: ${message}`);
+  process.exit(1);
+}
+
+// Re-read entry.txt after writing it and prove the file on disk is
+// exactly the line the grader will read: byte-identical to the
+// in-memory line, exactly one line, no trailing newline, and still
+// 1–200 code points. A silent write failure, encoding slip, or stray
+// newline would otherwise pass unnoticed, because the gate above only
+// checks the in-memory string. Exit non-zero with a clear error on
+// any mismatch.
+function verify_written(outDir: string, expected: string): void {
+  const path = `${outDir}/entry.txt`;
+  let actual: Buffer;
+  try {
+    actual = readFileSync(path);
+  } catch (err) {
+    fail(`could not read back ${path}: ${err instanceof Error ? err.message : err}`);
+  }
+  const expectedBytes = Buffer.from(expected, "utf8");
+  if (!actual.equals(expectedBytes)) {
+    fail(
+      `entry.txt is not byte-identical to the entry line ` +
+        `(file ${actual.length} bytes, expected ${expectedBytes.length} bytes)`,
+    );
+  }
+  const text = actual.toString("utf8");
+  if (text.endsWith("\n") || text.endsWith("\r")) {
+    fail("entry.txt has a trailing newline");
+  }
+  if (text.split("\n").length !== 1) {
+    fail(`entry.txt must be exactly one line, got ${text.split("\n").length} lines`);
+  }
+  const points = [...text].length;
+  if (points < 1 || points > 200) {
+    fail(`entry.txt must be 1–200 code points, got ${points}`);
+  }
+  console.log(`verify_written: ok (${points} code points, ${actual.length} bytes, one line)`);
+}
 
 // The One Percent Excuse: one original line, the excuse a laptop gives
 // for dying at one percent battery.
@@ -34,3 +75,4 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(out, { recursive: true });
 writeFileSync(`${out}/entry.txt`, line, "utf8");
+verify_written(out, line);
