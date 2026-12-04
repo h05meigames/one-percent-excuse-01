@@ -75,4 +75,20 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(out, { recursive: true });
 writeFileSync(`${out}/entry.txt`, line, "utf8");
+
+// Fault-injection self-test (tests only, never used by the grader):
+// MAKEFUN_SELFTEST_CORRUPT=truncate|newline|wrong-bytes deliberately
+// corrupts entry.txt after the write so the verifier below must fail.
+// Run: MAKEFUN_SELFTEST_CORRUPT=truncate MAKEFUN_OUTPUT_DIR=out node main.ts
+// must exit 1 with a verify_written error.
+const corrupt = process.env.MAKEFUN_SELFTEST_CORRUPT;
+if (corrupt === "truncate") {
+  writeFileSync(`${out}/entry.txt`, line.slice(0, 10), "utf8");
+} else if (corrupt === "newline") {
+  writeFileSync(`${out}/entry.txt`, line + "\n", "utf8");
+} else if (corrupt === "wrong-bytes") {
+  writeFileSync(`${out}/entry.txt`, line.replace("cat videos", "dog videos"), "utf8");
+} else if (corrupt) {
+  throw new Error(`unknown MAKEFUN_SELFTEST_CORRUPT value: ${corrupt}`);
+}
 verify_written(out, line);
